@@ -193,7 +193,7 @@ local function BuildPanel(parent, standalone)
     reset:SetPoint("BOTTOMLEFT", 10, 8)
     reset:SetText("Reset all to automatic")
     reset:SetScript("OnClick", function()
-        SlashCmdList.FOREVERCDMKEYBINDS("reset")
+        SlashCmdList.SIMPLECDMKEYBINDS("reset")
     end)
 
     p:SetScript("OnShow", function()
@@ -238,7 +238,7 @@ function ns.AttachTab()
     if tab or not CooldownViewerSettings then return end
     settings = CooldownViewerSettings
 
-    local ok, created = pcall(CreateFrame, "Frame", "ForeverCDMKeybindsTab", settings, "LargeSideTabButtonTemplate")
+    local ok, created = pcall(CreateFrame, "Frame", "SimpleCDMKeybindsTab", settings, "LargeSideTabButtonTemplate")
     if not ok or not created then return end
     tab = created
     tab.tooltipText = TAB_TOOLTIP
@@ -274,12 +274,12 @@ local standaloneWindow
 
 local function OpenStandalone()
     if not standaloneWindow then
-        local ok, f = pcall(CreateFrame, "Frame", "ForeverCDMKeybindsWindow", UIParent, "ButtonFrameTemplate")
+        local ok, f = pcall(CreateFrame, "Frame", "SimpleCDMKeybindsWindow", UIParent, "ButtonFrameTemplate")
         if ok then
             if ButtonFrameTemplate_HidePortrait then ButtonFrameTemplate_HidePortrait(f) end
-            if f.SetTitle then f:SetTitle("CDM Keybinds") end
+            if f.SetTitle then f:SetTitle("Simple CDM Keybinds") end
         else
-            f = CreateFrame("Frame", "ForeverCDMKeybindsWindow", UIParent)
+            f = CreateFrame("Frame", "SimpleCDMKeybindsWindow", UIParent)
             local bg = f:CreateTexture(nil, "BACKGROUND")
             bg:SetAllPoints()
             bg:SetColorTexture(0.05, 0.05, 0.05, 0.92)
@@ -292,7 +292,7 @@ local function OpenStandalone()
         f:RegisterForDrag("LeftButton")
         f:SetScript("OnDragStart", f.StartMoving)
         f:SetScript("OnDragStop", f.StopMovingOrSizing)
-        tinsert(UISpecialFrames, "ForeverCDMKeybindsWindow")
+        tinsert(UISpecialFrames, "SimpleCDMKeybindsWindow")
         panel = BuildPanel(f, true)
         standaloneWindow = f
     end

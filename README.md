@@ -1,4 +1,4 @@
-# Forever CDM Keybinds
+# Simple CDM Keybinds
 
 A small WoW: Forever addon that shows your action bar keybinds on the Cooldown Manager's
 **Essential** and **Utility** icons, including spells cast from **macros**. A **Keybinds** tab on the
@@ -7,8 +7,8 @@ than once.
 
 ## Install
 
-1. Download `ForeverCDMKeybinds.zip` from the latest release (or copy the `ForeverCDMKeybinds` folder from this repo).
-2. Extract it so you have `World of Warcraft/_forever_/Interface/AddOns/ForeverCDMKeybinds/ForeverCDMKeybinds.toc`.
+1. Download `SimpleCDMKeybinds.zip` from the latest release (or copy the `SimpleCDMKeybinds` folder from this repo).
+2. Extract it so you have `World of Warcraft/_forever_/Interface/AddOns/SimpleCDMKeybinds/SimpleCDMKeybinds.toc`.
 3. Disable other Cooldown Manager keybind addons (e.g. Cooldown Keybinds Forever) so the text doesn't overlap.
 4. Make sure the Cooldown Manager is enabled: **Options > Advanced Options > Cooldown Manager**.
 5. `/reload`.
@@ -35,8 +35,7 @@ than once.
 ## How macros are matched
 
 On the modern client a macro that resolves to a spell reports `GetActionInfo(slot)` as
-`"macro", spellID, "spell"`; the ID is the spell, not the macro index. Other macro addons pass that
-ID to `GetMacroSpell` as if it were a macro index, which fails. This addon uses the spell ID directly,
+`"macro", spellID, "spell"`; the ID is the spell, not the macro index. This addon uses that spell ID directly,
 falls back to `GetMacroSpell` by macro index/name, and then matches Cooldown Manager entries by spell ID,
 base/override spell, and finally spell name (so different ranks still line up).
 
@@ -47,3 +46,7 @@ Offline test against a fake WoW API (requires Lua 5.4):
 ```sh
 lua tests/core_test.lua
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).

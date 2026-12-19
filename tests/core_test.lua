@@ -111,8 +111,8 @@ actions[9] = { "spell", 2001 }
 
 -- Load addon -----------------------------------------------------------
 local ns = {}
-local chunk = assert(loadfile("ForeverCDMKeybinds/Core.lua"))
-chunk("ForeverCDMKeybinds", ns)
+local chunk = assert(loadfile("SimpleCDMKeybinds/Core.lua"))
+chunk("SimpleCDMKeybinds", ns)
 
 ns.Refresh()
 

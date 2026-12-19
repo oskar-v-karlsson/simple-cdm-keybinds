@@ -18,7 +18,7 @@ local BARS = {
 }
 
 local function Say(msg)
-    print("|cff66ccffCDM Keybinds:|r " .. tostring(msg))
+    print("|cff66ccffSimple CDM Keybinds:|r " .. tostring(msg))
 end
 ns.Say = Say
 
@@ -41,9 +41,9 @@ ns.SpellName = SpellName
 -- Saved per-character choices: picks[spellName] = "COMMAND|KEY"
 ----------------------------------------------------------------------
 local function DB()
-    ForeverCDMKeybindsCharDB = ForeverCDMKeybindsCharDB or {}
-    ForeverCDMKeybindsCharDB.picks = ForeverCDMKeybindsCharDB.picks or {}
-    return ForeverCDMKeybindsCharDB
+    SimpleCDMKeybindsCharDB = SimpleCDMKeybindsCharDB or {}
+    SimpleCDMKeybindsCharDB.picks = SimpleCDMKeybindsCharDB.picks or {}
+    return SimpleCDMKeybindsCharDB
 end
 
 function ns.CandidateID(c)
@@ -431,9 +431,9 @@ end)
 ----------------------------------------------------------------------
 -- Slash commands
 ----------------------------------------------------------------------
-SLASH_FOREVERCDMKEYBINDS1 = "/kb"
-SLASH_FOREVERCDMKEYBINDS2 = "/cdmkb"
-SlashCmdList.FOREVERCDMKEYBINDS = function(input)
+SLASH_SIMPLECDMKEYBINDS1 = "/kb"
+SLASH_SIMPLECDMKEYBINDS2 = "/cdmkb"
+SlashCmdList.SIMPLECDMKEYBINDS = function(input)
     local cmd = strtrim((input or ""):lower())
     if cmd == "debug" then
         ns.Debug()
