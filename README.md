@@ -7,7 +7,7 @@ than once.
 
 ## Install
 
-1. Download `SimpleCDMKeybinds.zip` from the latest release (or copy the `SimpleCDMKeybinds` folder from this repo).
+1. Download the `SimpleCDMKeybinds-v….zip` from the latest release (or copy the `SimpleCDMKeybinds` folder from this repo).
 2. Extract it so you have `World of Warcraft/_forever_/Interface/AddOns/SimpleCDMKeybinds/SimpleCDMKeybinds.toc`.
 3. Disable other Cooldown Manager keybind addons (e.g. Cooldown Keybinds Forever) so the text doesn't overlap.
 4. Make sure the Cooldown Manager is enabled: **Options > Advanced Options > Cooldown Manager**.
@@ -41,11 +41,16 @@ base/override spell, and finally spell name (so different ranks still line up).
 
 ## Development
 
-Offline test against a fake WoW API (requires Lua 5.4):
+Offline checks (TOC, Lua 5.1 compile, Core.lua against a fake client, zip layout) need Python 3 and
+[lupa](https://pypi.org/project/lupa/) (`python3 -m pip install lupa`):
 
 ```sh
-lua tests/core_test.lua
+make check   # run the checks
+make zip     # dist/SimpleCDMKeybinds-v<version>.zip, unzip into Interface/AddOns
 ```
+
+Every push to `main` runs the checks in GitHub Actions and publishes a release tagged
+`v<TOC version>-<short commit>` with the zip attached. Bump `## Version` in the TOC for a new version.
 
 ## License
 

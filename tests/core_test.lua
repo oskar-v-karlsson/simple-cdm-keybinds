@@ -1,5 +1,7 @@
 -- Offline test: runs Core.lua against a minimal fake WoW API.
--- Usage: lua tests/core_test.lua   (from the repo root)
+-- Run via `make check` (Lua 5.1, like the game) or `lua tests/core_test.lua` from the repo root.
+
+local unpack = table.unpack or unpack
 
 local failures = 0
 local function check(cond, msg)
@@ -45,7 +47,7 @@ GetMacroSpell = function(index) return macroSpells[index] end
 GetMacroIndexByName = function(name) return macroIndexByName[name] or 0 end
 GetBindingKey = function(command)
     local keys = bindings[command]
-    if keys then return table.unpack(keys) end
+    if keys then return unpack(keys) end
 end
 
 local function FakeFrame()
@@ -56,7 +58,7 @@ local function FakeFrame()
     function f:HookScript() end
     function f:RegisterEvent() end
     function f:SetScript(_, fn) self.onEvent = fn end
-    function f:GetChildren() return table.unpack(self.children) end
+    function f:GetChildren() return unpack(self.children) end
     function f:CreateFontString()
         local fs = { shown = false }
         function fs:SetPoint() end
@@ -140,7 +142,6 @@ check(ns.FormatKey("SHIFT-MOUSEWHEELUP") == "SMWU", "FormatKey abbreviates modif
 check(ns.FormatKey("CTRL-BUTTON4") == "CM4", "FormatKey abbreviates mouse buttons")
 
 if failures > 0 then
-    print(failures .. " failure(s)")
-    os.exit(1)
+    error(failures .. " failure(s)", 0)
 end
 print("all passed")

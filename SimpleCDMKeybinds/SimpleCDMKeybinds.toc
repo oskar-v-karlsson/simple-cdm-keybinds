@@ -3,6 +3,8 @@
 ## Notes: Shows action bar keybinds (including macros) on Cooldown Manager icons, with a Keybinds tab to choose which key to show.
 ## Author: oskar-v-karlsson
 ## Version: 0.2.0
+## IconTexture: Interface\Icons\INV_Misc_Key_03
+## X-License: MIT
 ## SavedVariablesPerCharacter: SimpleCDMKeybindsCharDB
 
 Core.lua
